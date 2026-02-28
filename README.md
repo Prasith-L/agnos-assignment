@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agnos Assignment
 
-## Getting Started
+A real-time medical intake system and management console built as a demonstration for Agnos. This project showcases real-time data synchronization between clients and an admin dashboard using modern web technologies.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Real-time Live Tracking**: Every keystroke from the patient registration form is synchronized instantly to the admin dashboard using Pusher, allowing staff to see data as it is being typed.
+- **Presence Queue System**: Built-in queue management that informs users of their status and prevents multiple users from accidentally editing the same form session simultaneously.
+- **Responsive Modern UI**: A clean, premium, and fully responsive user interface built with Tailwind CSS v4.0.
+- **No Database Needed (Demo Mode)**: All session data is kept in memory to allow for quick setup and testing without requiring a database connection.
+- **Secure Validation**: Client-side validation logic backed by `forceTLS` Pusher encryption.
+
+## 🛠 Tech Stack
+
+- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+- **UI Library**: [React 19](https://react.dev/)
+- **Real-time Engine**: [Pusher Channels](https://pusher.com/channels)
+- **Styling**: [Tailwind CSS 4.0](https://tailwindcss.com/)
+- **Language**: TypeScript
+
+## 📂 Project Structure
+
+```text
+agnos-assignment/
+├── app/
+│   ├── admin/             # Admin Dashboard Route
+│   ├── api/
+│   │   ├── pusher/auth/   # Presence Channel Authentication
+│   │   ├── register/      # Final Form Submission API
+│   │   └── track/         # Live Keystroke Tracking API
+│   ├── register/          # User Registration Form Route
+│   └── page.tsx           # Home / Welcome Architecture Page
+├── components/
+│   ├── admin/             # Modularized Admin Sub-components
+│   ├── ui/                # Reusable UI Form Inputs
+│   ├── AdminDashboard.tsx # Main Dashboard Component
+│   └── RegistrationForm.tsx # Main Form Component
+├── lib/
+│   └── pusher.ts          # Pusher Client/Server Configuration
+└── types/
+    └── user.ts            # Type Definitions (UserData, etc.)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Prerequisites
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before running this project, you will need:
+- Node.js `v18.x` or higher
+- A [Pusher API](https://pusher.com/) account (Create an app and get the keys)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔑 Environment Variables
 
-## Learn More
+To run this project, you will need to add the following environment variables to your `.env.local` file at the root of the project:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_PUSHER_KEY="your-pusher-key-here"
+NEXT_PUBLIC_PUSHER_CLUSTER="your-pusher-cluster-here"
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+PUSHER_APP_ID="your-pusher-app-id-here"
+PUSHER_SECRET="your-pusher-secret-here"
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> **Note:** Do not expose `PUSHER_APP_ID` or `PUSHER_SECRET` to the client-side (`NEXT_PUBLIC_`).
 
-## Deploy on Vercel
+## 💻 Getting Started
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Clone the repository** (if applicable) or navigate to the project directory:
+   ```bash
+   cd agnos-assignment
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. **Install dependencies**:
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   ```
+
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser** and visit `http://localhost:3000`.
+
+## 🎮 How to Demo the System
+
+The easiest way to test the real-time functionality of the app is by opening two different browser tabs (or windows) side-by-side.
+
+1. **Tab 1 (Admin)**: Open the **Admin Dashboard** route (`http://localhost:3000/admin`).
+2. **Tab 2 (Patient)**: Open the **Registration Form** route (`http://localhost:3000/register`).
+3. **Observe**: Start typing into any input field in the Registration Form (Tab 2). You will instantly see the "Live Intake Preview" update in real-time on the Admin Dashboard (Tab 1) as you type.
+4. **Submit**: Once you complete the form and submit it, the live preview will be moved to the "Recent Activity" table.
+
+---
