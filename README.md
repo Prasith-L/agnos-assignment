@@ -1,5 +1,4 @@
-# Agnos Assignment
-
+# Medical intake system demo
 A real-time medical intake system and management console built as a demonstration for Agnos. This project showcases real-time data synchronization between clients and an admin dashboard using modern web technologies.
 
 ## 🚀 Features
